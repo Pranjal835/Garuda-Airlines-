@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booked | Garuda Airlines</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('https://www.arup.com/globalassets/images/services/planning/airport-planning/plane-at-an-airport-terminal-airport-planning-hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .confirmation-container {
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+        .confirmation-container h1, .confirmation-container .icon {
+            color: #28a745;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .confirmation-container .icon { font-size: 4rem; }
+        .confirmation-container p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        .details-list {
+            list-style: none;
+            padding: 1rem;
+            margin: 0 0 1.5rem 0;
+            text-align: left;
+            border-radius: 8px;
+            background: rgba(249, 249, 249, 0.7);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .details-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s ease;
+        }
+        .details-list li:last-child { border-bottom: none; }
+        .details-list li:hover { background-color: rgba(245, 245, 245, 0.7); }
+        .details-list span {
+            font-weight: 600;
+            color: #333;
+        }
+        .details-list span:first-child {
+            font-weight: 500;
+            color: #666;
+        }
+        .back-button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+        .back-button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <i class="fas fa-check-circle icon"></i>
+        <h1>Booking Confirmed!</h1>
+        <p>Thank you for booking with Garuda Airlines. Your e-ticket has been sent to your email address.</p>
+        <ul class="details-list">
+            <!-- This section displays the dynamic flight details. Each list item represents a key piece of information. -->
+            <li>
+                <!-- A span for the static label, and a span with a unique ID for dynamic content -->
+                <span>Confirmation ID:</span> 
+                <span id="conf-id">GA123456789</span>
+            </li>
+            <li>
+                <span>Passenger Name:</span> 
+                <span id="passenger-name">JOHN DOE</span>
+            </li>
+            <li>
+                <span>From:</span> 
+                <span id="from-loc">Mumbai, India</span>
+            </li>
+            <li>
+                <span>To:</span> 
+                <span id="to-loc">Pune, India</span>
+            </li>
+            <li>
+                <span>Departure Date:</span> 
+                <span id="dep-date">15 Oct 2025</span>
+            </li>
+        </ul>
+        <a href="index.html" class="back-button">Back to Home</a>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            document.getElementById('conf-id').textContent = params.get('confId') || 'GA123456789';
+            document.getElementById('passenger-name').textContent = params.get('name') || 'JOHN DOE';
+            document.getElementById('from-loc').textContent = params.get('from') || 'Mumbai, India';
+            document.getElementById('to-loc').textContent = params.get('to') || 'Pune, India';
+            document.getElementById('dep-date').textContent = params.get('date') || '15 Oct 2025';
+        });
+    </script>
+</body>
+</html>

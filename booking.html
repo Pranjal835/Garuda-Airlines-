@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | Garuda Airlines</title>
+    <!-- Google Font - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Css_styles/booking-style.css">
+</head>
+<body>
+
+    <div class="hero-container">
+        <!-- Placeholder for the video background -->
+        <img class="background-image" src="Materials/Booking_bg.jpg" alt="Garuda Airlines Plane">
+        
+
+        <!-- Navigation Bar -->
+        <nav>
+            <div class="logo-container">
+                <div class="logo">
+                    <!-- Replace with your logo image -->
+                    <img src="Materials/Garuda White Logo.png" alt="Garuda Airlines Logo" class="logo-image">
+                </div>
+                <div class="airline-text">
+                    <h3>GARUDA AIRLINES</h3>
+                    <p>Fly Beyond, Fly Garuda</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div class="nav-links">
+                    <a href="#" class="nav-link">HOME</a>
+                    <a href="#" class="nav-link">ABOUT US</a>
+                </div>
+                <a href="#" class="nav-action search-btn">SEARCH</a>
+                <a href="login.html" class="login-btn">LOGIN</a>
+            </div>
+        </nav>
+
+        <!-- Main Content and Booking Card -->
+        <div class="content-wrapper">
+            <div class="main-text">
+                <h1>Book your Flight</h1>
+                <p>Fly Beyond with Garuda Airlines...</p>
+            </div>
+
+            <div class="booking-card">
+                <h2>Enter Booking Details</h2>
+
+                <div class="form-group">
+                    <label class="input-label" for="from">FROM</label>
+                    <input class="input-field" type="text" id="from" placeholder="Mumbai, India">
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label" for="to">TO</label>
+                    <input class="input-field" type="text" id="to" placeholder="Pune, India">
+                </div>
+
+                <div class="input-group">
+                    <div class="form-group">
+                        <label class="input-label" for="departure-date">DEPARTURE DATE</label>
+                        <input class="input-field" type="date" id="departure-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="input-label" for="passengers">PASSENGERS</label>
+                        <input class="input-field" type="number" id="passengers" value="1" min="1" max="99">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="input-label" for="class">CLASS</label>
+                    <select class="input-field" id="class">
+                        <option value="economy">Economy</option>
+                        <option value="business">Business</option>
+                        <option value="first">First</option>
+                    </select>
+                </div>
+                
+                <div class="view-more">
+                    <a href="#">View more</a>
+                </div>
+
+                <button class="proceed-btn" id="proceedBtn">Proceed to Payment</button>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div class="message-box" id="messageBox">
+            <span class="message-box-close" id="closeMessageBox">&times;</span>
+            <h3>Booking in Progress!</h3>
+            <p>Your flight details are being processed. This is a demo. No payment will be made.</p>
+        </div>
+    </div>
+
+    <script src="Scripts/booking-js.js"></script>   <!--Linking To Java Script-->
+</body>
+</html>
